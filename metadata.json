@@ -1,0 +1,6 @@
+{
+  "name": "HalloDeutsch",
+  "description": "Aplicación para aprender alemán con lecciones diarias, niveles de vocabulario y ejercicios de voz con IA para dictado y pronunciación.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

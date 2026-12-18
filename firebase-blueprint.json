@@ -1,0 +1,204 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Tracks user learning profile, XP, daily streak, and German level preferences.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated Firebase user UID."
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Learner display name."
+        },
+        "preferredLevel": {
+          "type": "string",
+          "enum": ["EASY", "MEDIUM", "HARD"],
+          "description": "Selected difficulty level."
+        },
+        "xp": {
+          "type": "integer",
+          "description": "Total earned experience points."
+        },
+        "streakDays": {
+          "type": "integer",
+          "description": "Consecutive daily practice streak."
+        },
+        "dailyGoalWords": {
+          "type": "integer",
+          "description": "Daily word practice goal."
+        },
+        "wordsPracticedToday": {
+          "type": "integer",
+          "description": "Words practiced on lastPracticeDate."
+        },
+        "lastPracticeDate": {
+          "type": "string",
+          "description": "ISO date string (YYYY-MM-DD) of last practice."
+        },
+        "completedLessonsCount": {
+          "type": "integer",
+          "description": "Total number of completed lessons."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "preferredLevel",
+        "xp",
+        "streakDays",
+        "dailyGoalWords",
+        "wordsPracticedToday",
+        "lastPracticeDate",
+        "completedLessonsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LessonProgress": {
+      "title": "LessonProgress",
+      "description": "Tracks completion and best score for each German daily lesson.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "lessonTitle": {
+          "type": "string",
+          "description": "Lesson title in Spanish."
+        },
+        "level": {
+          "type": "string",
+          "enum": ["EASY", "MEDIUM", "HARD"],
+          "description": "Lesson difficulty level."
+        },
+        "bestScore": {
+          "type": "integer",
+          "description": "Best percentage score (0-100)."
+        },
+        "attempts": {
+          "type": "integer",
+          "description": "Number of completed attempts."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the lesson has been completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "lessonTitle",
+        "level",
+        "bestScore",
+        "attempts",
+        "completed",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VocabMastery": {
+      "title": "VocabMastery",
+      "description": "Tracks mastery level, practice counts, and favorite status for a German vocabulary item.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Owner Firebase UID."
+        },
+        "german": {
+          "type": "string",
+          "description": "German word or phrase."
+        },
+        "article": {
+          "type": "string",
+          "description": "German grammatical article (der, die, das, or empty)."
+        },
+        "spanish": {
+          "type": "string",
+          "description": "Spanish meaning."
+        },
+        "level": {
+          "type": "string",
+          "enum": ["EASY", "MEDIUM", "HARD"],
+          "description": "Difficulty level."
+        },
+        "mastery": {
+          "type": "integer",
+          "description": "Mastery score from 0 to 5."
+        },
+        "correctCount": {
+          "type": "integer",
+          "description": "Total correct answers."
+        },
+        "practiceCount": {
+          "type": "integer",
+          "description": "Total practice attempts."
+        },
+        "favorite": {
+          "type": "boolean",
+          "description": "Bookmarked for review."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server update timestamp (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "german",
+        "article",
+        "spanish",
+        "level",
+        "mastery",
+        "correctCount",
+        "practiceCount",
+        "favorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User learning profile and daily streak metrics."
+    },
+    "/users/{userId}/lessonProgress/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonProgress" },
+      "description": "Per-lesson completion and best score history."
+    },
+    "/users/{userId}/vocabMastery/{wordId}": {
+      "schema": { "$ref": "#/entities/VocabMastery" },
+      "description": "Per-word mastery and bookmark tracking."
+    }
+  }
+}
